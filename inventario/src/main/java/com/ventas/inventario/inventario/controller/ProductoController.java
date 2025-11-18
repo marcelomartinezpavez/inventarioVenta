@@ -1,6 +1,5 @@
 package com.ventas.inventario.inventario.controller;
 
-
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
@@ -18,7 +17,6 @@ import org.springframework.web.bind.annotation.ResponseBody;
 import com.ventas.inventario.inventario.model.Producto;
 import com.ventas.inventario.inventario.service.ProductoService;
 
-
 @Controller
 @RequestMapping("/api/productos")
 public class ProductoController {
@@ -28,21 +26,18 @@ public class ProductoController {
 
     @GetMapping(path = "/all", produces = "application/json")
     @CrossOrigin(origins = "*")
-    public @ResponseBody ResponseEntity listar(){
+    public @ResponseBody ResponseEntity listar() {
         return productoService.getAll();
     }
 
-
-
-    @PostMapping(path = "/insert",
-            consumes = MediaType.APPLICATION_JSON_VALUE,
-            produces = MediaType.APPLICATION_JSON_VALUE)
+    @PostMapping(path = "/insert", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
     @CrossOrigin(origins = "*")
-    public ResponseEntity crear(@RequestBody Producto p){
+    public ResponseEntity crear(@RequestBody Producto p) {
         return productoService.createProducto(p);
     }
 
     @GetMapping("/{id}")
+    @CrossOrigin(origins = "*")
     public ResponseEntity<Producto> obtenerPorId(@PathVariable Long id) {
         return productoService.buscarPorId(id)
                 .map(ResponseEntity::ok)
@@ -50,6 +45,7 @@ public class ProductoController {
     }
 
     @PutMapping("/{id}")
+    @CrossOrigin(origins = "*")
     public ResponseEntity<Producto> actualizar(@PathVariable Long id, @RequestBody Producto nuevoProducto) {
         return productoService.buscarPorId(id).map(producto -> {
             producto.setNombre(nuevoProducto.getNombre());
@@ -64,6 +60,7 @@ public class ProductoController {
     }
 
     @DeleteMapping("/{id}")
+    @CrossOrigin(origins = "*")
     public ResponseEntity<Void> eliminar(@PathVariable Long id) {
         productoService.eliminarProducto(id);
         return ResponseEntity.noContent().build();

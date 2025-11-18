@@ -15,27 +15,29 @@ import jakarta.persistence.Id;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 
-
-@JsonIgnoreProperties({"hibernateLazyInitializer"})
+@JsonIgnoreProperties({ "hibernateLazyInitializer" })
 @Entity
 @Table(name = "venta")
 
-public class Venta implements Serializable{
-    @Id 
+public class Venta implements Serializable {
+    @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
     private Long id;
 
     @Column(name = "total")
     private Double total; // cálculo automático: cantidad * precioUnitario
-    
 
     @Column(name = "fechaVenta")
     private LocalDateTime fechaVenta;
 
+    @Column(name = "tokenWebpay")
+    private String tokenWebpay;
+
+    @Column(name = "estadoPago")
+    private String estadoPago; // PENDIENTE, PAGADO, FALLIDO
 
     @OneToMany(mappedBy = "venta", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<DetalleVenta> detalles;
-
 
     public void setId(Long id) {
         this.id = id;
@@ -69,6 +71,26 @@ public class Venta implements Serializable{
         this.detalles = detalles;
     }
 
-    
+    /**
+     * @return String return the tokenWebpay
+     */
+    public String getTokenWebpay() {
+        return tokenWebpay;
+    }
+
+    /**
+     * @param tokenWebpay the tokenWebpay to set
+     */
+    public void setTokenWebpay(String tokenWebpay) {
+        this.tokenWebpay = tokenWebpay;
+    }
+
+    public String getEstadoPago() {
+        return estadoPago;
+    }
+
+    public void setEstadoPago(String estadoPago) {
+        this.estadoPago = estadoPago;
+    }
 
 }

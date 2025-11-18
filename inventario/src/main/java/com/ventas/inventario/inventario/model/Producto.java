@@ -7,15 +7,19 @@ import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.Lob;
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 
-@JsonIgnoreProperties({"hibernateLazyInitializer"})
+@JsonIgnoreProperties({ "hibernateLazyInitializer" })
 @Entity
 @Table(name = "producto")
-public class Producto implements Serializable{
+public class Producto implements Serializable {
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
     private Long id;
@@ -32,11 +36,16 @@ public class Producto implements Serializable{
     @Column(name = "stock")
     private Double stock;
 
-    @Column(name = "categoria")
-    private String categoria;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "categoria_id")
+    private Categoria categoria;
 
     @Column(name = "unidadMedida")
     private int unidadMedida;
+
+    @Lob
+    @Column(name = "imagen", columnDefinition = "BYTEA")
+    private byte[] imagen;
 
     public Long getId() {
         return id;
@@ -58,7 +67,7 @@ public class Producto implements Serializable{
         return stock;
     }
 
-    public String getCategoria() {
+    public Categoria getCategoria() {
         return categoria;
     }
 
@@ -86,7 +95,7 @@ public class Producto implements Serializable{
         this.stock = stock;
     }
 
-    public void setCategoria(String categoria) {
+    public void setCategoria(Categoria categoria) {
         this.categoria = categoria;
     }
 
@@ -94,6 +103,18 @@ public class Producto implements Serializable{
         this.unidadMedida = unidadMedida;
     }
 
+    /**
+     * @return byte[] return the imagen
+     */
+    public byte[] getImagen() {
+        return imagen;
+    }
 
+    /**
+     * @param imagen the imagen to set
+     */
+    public void setImagen(byte[] imagen) {
+        this.imagen = imagen;
+    }
 
 }

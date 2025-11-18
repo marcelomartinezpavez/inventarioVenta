@@ -7,6 +7,8 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 import com.ventas.inventario.inventario.model.Venta;
 
-public interface VentaRepository  extends JpaRepository<Venta, Long> {
+public interface VentaRepository extends JpaRepository<Venta, Long> {
     List<Venta> findByFechaVentaBetween(LocalDateTime inicio, LocalDateTime fin);
+
+    Venta findByTokenWebpay(String token);
 }

@@ -9,8 +9,13 @@ public class DetalleVenta {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @Column(name = "cantidad")
     private Double cantidad;
+
+    @Column(name = "precioUnitario")
     private Double precioUnitario;
+
+    @Column(name = "subtotal")
     private Double subtotal;
 
     @ManyToOne
@@ -69,5 +74,4 @@ public class DetalleVenta {
         this.venta = venta;
     }
 
-    
 }

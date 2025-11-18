@@ -69,6 +69,12 @@
 		</dependency>
 
 
+		<dependency>
+			<groupId>com.github.transbankdevelopers</groupId>
+			<artifactId>transbank-sdk-java</artifactId>
+			<version>5.0.0</version> <!-- Verifica la última versión en GitHub -->
+		</dependency>
+
 
 	</dependencies>
 
